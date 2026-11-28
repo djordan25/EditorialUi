@@ -7,9 +7,10 @@ export interface EdAvatarProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'ch
     /** The person's name. Drives the initials and the accessible name. */
     name: string;
     /**
-     * Explicit initials (at most 2 characters shown, each whole as a person sees
-     * it: an emoji, a flag or an accented letter is never cut); derived from
-     * `name` when omitted.
+     * Explicit initials (their first 2 characters a person sees are shown, each
+     * whole: an emoji, a flag or an accented letter is never cut, and white
+     * space and invisible characters are passed over); derived from `name` when
+     * omitted or when they hold no character a person sees.
      */
     initials?: string;
     /** `sm` 22px (default — rows, toolbars) or `md` 28px. */
@@ -34,41 +35,66 @@ function graphemeSegmenter(): GraphemeSegmenter | null {
 }
 
 /**
- * The first `count` characters of a text as a person sees them (graphemes),
- * so an emoji, a flag, a skin-tone or family emoji and a letter with a
- * combining accent each stay whole. Where the browser lacks `Intl.Segmenter`,
- * code points: an emoji written as one code point stays whole and nothing is
- * ever half of a UTF-16 surrogate pair. Reads only as far as it needs.
+ * A character no one sees as an initial: white space, a control or format
+ * character (a left-to-right mark, a zero-width space, a word joiner, a
+ * zero-width joiner on its own), a combining mark alone, or half of a
+ * surrogate pair alone. A combining mark or a joiner inside a character (an
+ * accented letter, a family emoji) is part of that character, not alone.
  */
-function leadingGraphemes(text: string, count: number): string {
-    // Printable ASCII has a grapheme break between every two characters, so
-    // when the first `count + 1` units are all printable ASCII the first
-    // `count` units are the first `count` graphemes.
+function unseen(character: string): boolean {
+    const first = character.codePointAt(0) ?? 0;
+    if (first >= 0xd800 && first <= 0xdfff) return true;
+    return /^[\s\p{Cc}\p{Cf}\p{M}]/u.test(character);
+}
+
+/**
+ * A character upper-cased on its own. Where its upper case is longer (a sharp
+ * s is "SS", the fi ligature "FI") it stays as it is, so one initial never
+ * becomes two.
+ */
+function upper(character: string): string {
+    const upperCase = character.toUpperCase();
+    return upperCase.length === character.length ? upperCase : character;
+}
+
+/**
+ * The first `count` characters of a text a person sees (graphemes), so an
+ * emoji, a flag, a skin-tone or family emoji and a letter with a combining
+ * accent each stay whole, passing over what no one sees (`unseen`). Where the
+ * browser lacks `Intl.Segmenter`, code points: an emoji written as one code
+ * point stays whole and nothing is ever half of a UTF-16 surrogate pair.
+ * Reads only as far as it needs.
+ */
+function leadingCharacters(text: string, count: number): string {
+    // Printable ASCII has a grapheme break between every two characters and
+    // none of it is unseen, so when the first `count + 1` units are all
+    // printable ASCII the first `count` units are the first `count` characters.
     if (/^[\x21-\x7E]*$/.test(text.slice(0, count + 1))) return text.slice(0, count);
     const segmenter = graphemeSegmenter();
     let out = '';
     let n = 0;
+    const take = (character: string): boolean => {
+        if (unseen(character)) return false;
+        out += character;
+        return ++n === count;
+    };
     if (segmenter) {
-        for (const { segment } of segmenter.segment(text)) {
-            out += segment;
-            if (++n === count) break;
-        }
+        for (const { segment } of segmenter.segment(text)) if (take(segment)) break;
     } else {
-        for (const codePoint of text) {
-            out += codePoint;
-            if (++n === count) break;
-        }
+        for (const codePoint of text) if (take(codePoint)) break;
     }
     return out;
 }
 
-/** "Anika Rao" → "AR"; "Priya" → "P"; empty → "?". Each initial is a word's first whole character. */
+/**
+ * "Anika Rao" → "AR"; "Priya" → "P"; empty → "?". Each initial is a word's
+ * first character a person sees, upper-cased on its own.
+ */
 export function initialsOf(name: string): string {
     const parts = name.trim().split(/\s+/).filter(Boolean);
-    if (parts.length === 0) return '?';
-    const first = leadingGraphemes(parts[0], 1);
-    const last = parts.length > 1 ? leadingGraphemes(parts[parts.length - 1], 1) : '';
-    return (first + last).toUpperCase();
+    const first = parts.length > 0 ? upper(leadingCharacters(parts[0], 1)) : '';
+    const last = parts.length > 1 ? upper(leadingCharacters(parts[parts.length - 1], 1)) : '';
+    return first + last || '?';
 }
 
 /**
@@ -82,7 +108,7 @@ export const EdAvatar = forwardRef<HTMLSpanElement, EdAvatarProps>(function EdAv
     { name, initials, size = 'sm', className, ...rest },
     ref,
 ) {
-    const text = leadingGraphemes(initials ?? initialsOf(name), 2);
+    const text = leadingCharacters(initials ?? '', 2) || initialsOf(name);
     return (
         <span
             ref={ref}

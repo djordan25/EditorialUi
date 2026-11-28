@@ -8,6 +8,22 @@ const flag = String.fromCodePoint(0x1f1e8, 0x1f1e6); // two regional indicators
 const thumb = String.fromCodePoint(0x1f44d, 0x1f3fd); // an emoji and a skin tone
 const family = String.fromCodePoint(0x1f468, 0x200d, 0x1f469, 0x200d, 0x1f467); // joined by zero-width joiners
 const acute = String.fromCharCode(0x0301); // a combining accent
+// What no one sees as an initial: a left-to-right mark, a zero-width space, a word joiner, a zero-width joiner, and halves of a pair alone.
+const ltrMark = String.fromCharCode(0x200e);
+const zeroWidthSpace = String.fromCharCode(0x200b);
+const wordJoiner = String.fromCharCode(0x2060);
+const zeroWidthJoiner = String.fromCharCode(0x200d);
+const deleteControl = String.fromCharCode(0x7f);
+const nextLine = String.fromCharCode(0x85); // a C1 control, not white space to JavaScript
+const visarga = String.fromCharCode(0x0903); // a Devanagari spacing mark
+const keycap = String.fromCharCode(0x20e3); // an enclosing mark
+const noBreakSpace = String.fromCharCode(0xa0);
+const ideographicSpace = String.fromCharCode(0x3000);
+const highHalf = String.fromCharCode(0xd83d);
+const lowHalf = String.fromCharCode(0xde42);
+const sharpS = String.fromCharCode(0xdf); // a sharp s, whose upper case is two letters ("SS")
+const oUmlaut = String.fromCharCode(0xd6); // a capital O with a diaeresis
+const fiLigature = String.fromCharCode(0xfb01); // the fi ligature, whose upper case is two letters ("FI")
 /** Half of a surrogate pair left alone: what a cut by UTF-16 units leaves of an emoji. */
 const hasHalf = (s: string) => /[\uD800-\uDFFF]/.test(s.replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, ''));
 const shown = (name: string, initials?: string) => {
@@ -72,6 +88,53 @@ describe('EdAvatar', () => {
         expect(initialsOf('Ann E' + acute + 'lise')).toBe('AE' + acute);
     });
 
+    /* No one sees a mark, a space of no width, a joiner, a lone accent or half a pair as an initial: each word's first seen character is taken. */
+    it('passes over invisible characters, a lone accent and half of a pair at a word’s start', () => {
+        expect(initialsOf(ltrMark + 'Ada Lee')).toBe('AL');
+        expect(initialsOf('Ada ' + ltrMark + 'Lee')).toBe('AL');
+        expect(initialsOf('Ann ' + zeroWidthSpace + 'Lee')).toBe('AL');
+        expect(initialsOf('Ann ' + wordJoiner + 'Lee')).toBe('AL');
+        expect(initialsOf('Ann ' + zeroWidthJoiner + 'Lee')).toBe('AL');
+        expect(initialsOf(acute + 'Anna Lee')).toBe('AL');
+        expect(initialsOf('Ann ' + acute + 'Lee')).toBe('AL'); // not the accent, which would sit on the A
+        expect(initialsOf('Ann ' + highHalf + 'Lee')).toBe('AL');
+        expect(initialsOf('Ann ' + lowHalf + 'Lee')).toBe('AL');
+        expect(initialsOf(zeroWidthSpace + ltrMark + wordJoiner)).toBe('?');
+        expect(shown(ltrMark + 'Ada ' + zeroWidthSpace + 'Lee')).toBe('AL');
+        // Every control character (DEL, a C1 control) and every kind of lone mark (spacing, enclosing), not only the common ones.
+        expect(initialsOf('Ann ' + deleteControl + 'Lee')).toBe('AL');
+        expect(initialsOf('Ann ' + nextLine + 'Lee')).toBe('AL');
+        expect(initialsOf('Ann ' + visarga + 'Lee')).toBe('AL');
+        expect(initialsOf('Ann ' + keycap + 'Lee')).toBe('AL');
+        // A joiner or an accent inside a character is part of it, not alone.
+        expect(initialsOf(family + ' Smith')).toBe(family + 'S');
+        expect(initialsOf(zeroWidthJoiner + family + ' Smith')).toBe(family + 'S');
+        expect(initialsOf('e' + acute + 'mile Zola')).toBe('E' + acute + 'Z');
+    });
+
+    /* Each initial is upper-cased on its own: a sharp s stays one letter rather than "SS" pushing the last initial out. */
+    it('upper-cases each initial on its own, keeping one whose upper case is longer', () => {
+        expect(initialsOf(sharpS + 'tefan ' + oUmlaut + 'lund')).toBe(sharpS + oUmlaut);
+        expect(shown(sharpS + 'tefan ' + oUmlaut + 'lund')).toBe(sharpS + oUmlaut);
+        expect(initialsOf('Ada ' + fiLigature + 'nn')).toBe('A' + fiLigature);
+        expect(initialsOf('anika rao')).toBe('AR');
+        expect(initialsOf('e' + acute + 'mile ' + sharpS)).toBe('E' + acute + sharpS);
+    });
+
+    /* Given initials that hold nothing a person sees fall back to the name's, never an empty circle. */
+    it('falls back to the name’s initials when the given ones hold none', () => {
+        expect(shown('Anika Rao', '')).toBe('AR');
+        expect(shown('Anika Rao', '  ')).toBe('AR');
+        expect(shown('Anika Rao', zeroWidthSpace + ltrMark)).toBe('AR');
+        expect(shown('  ', '')).toBe('?');
+        expect(shown('Anika Rao', ltrMark + 'XY')).toBe('XY');
+        expect(shown('Anika Rao', 'X Y')).toBe('XY');
+        expect(shown('Anika Rao', 'X' + noBreakSpace + 'Y')).toBe('XY');
+        expect(shown('Anika Rao', 'X' + ideographicSpace + 'Y')).toBe('XY');
+        expect(shown('Anika Rao', 'X' + deleteControl + 'Y')).toBe('XY'); // DEL is not printable ASCII: not cut by units
+        expect(shown('Anika Rao', 'xy')).toBe('xy'); // given initials are shown as given
+    });
+
     describe('where the browser lacks Intl.Segmenter', () => {
         const intl = globalThis.Intl;
         const segmenter = (Intl as unknown as { Segmenter?: unknown }).Segmenter;
@@ -91,6 +154,17 @@ describe('EdAvatar', () => {
             expect(initialsOf(smile + 'ric Doe')).toBe(smile + 'D');
             expect(shown('Ann Lee', 'A' + smile + 'Z')).toBe('A' + smile);
             for (const name of [flag + ' Canada', family + ' ' + family, 'Sam ' + thumb + 'yes']) expect(hasHalf(initialsOf(name))).toBe(false);
+        });
+
+        /* The fallback passes over what no one sees and upper-cases each initial on its own too. */
+        it('passes over invisible characters and upper-cases each initial on its own', () => {
+            set(Intl, 'Segmenter', undefined);
+            expect(initialsOf(flag + ' Canada')).toBe(String.fromCodePoint(0x1f1e8) + 'C'); // the fallback ran
+            expect(initialsOf(ltrMark + 'Ada ' + zeroWidthSpace + 'Lee')).toBe('AL');
+            expect(initialsOf('Ann ' + wordJoiner + zeroWidthJoiner + 'Lee')).toBe('AL');
+            expect(initialsOf(acute + 'Anna ' + lowHalf + highHalf + 'Lee')).toBe('AL'); // two halves, each alone
+            expect(initialsOf(sharpS + 'tefan ' + oUmlaut + 'lund')).toBe(sharpS + oUmlaut);
+            expect(shown('Anika Rao', zeroWidthSpace)).toBe('AR');
         });
 
         /* An Intl.Segmenter that arrives later (a polyfill loaded after the library) is used from then on. */
