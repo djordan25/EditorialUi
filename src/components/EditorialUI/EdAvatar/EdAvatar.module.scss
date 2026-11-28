@@ -13,6 +13,19 @@
     font-weight: var(--ed-font-weight-medium);
     line-height: 1;
     user-select: none;
+    overflow: hidden;
+}
+
+/* The initials, never wider than the circle: a character wider than it (a
+   family emoji the system draws as separate figures, a Devanagari conjunct
+   with a vowel sign) is clipped by the circle instead of spilling out of it,
+   and two initials stay on one line. Only the circle clips: the text's own
+   box is one line (10px or 11px) tall, so clipping it too would cut the
+   accents above a capital, a cedilla below one, and the top of an emoji. */
+.text {
+    max-width: 100%;
+    min-width: 0;
+    white-space: nowrap;
 }
 
 .sm {

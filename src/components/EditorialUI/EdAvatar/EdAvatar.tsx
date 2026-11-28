@@ -118,7 +118,7 @@ export const EdAvatar = forwardRef<HTMLSpanElement, EdAvatarProps>(function EdAv
             className={[styles.root, size === 'md' ? styles.md : styles.sm, className].filter(Boolean).join(' ')}
             {...rest}
         >
-            <span aria-hidden="true">{text}</span>
+            <span aria-hidden="true" className={styles.text}>{text}</span>
         </span>
     );
 });

@@ -1,5 +1,7 @@
 import { render, screen } from '@testing-library/react';
-import { afterEach, describe, expect, it } from 'vitest';
+import { join } from 'node:path';
+import { compile } from 'sass';
+import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { EdAvatar, initialsOf } from './EdAvatar';
 
 // Characters made from code points here, so the source holds no emoji a tool could mangle.
@@ -133,6 +135,35 @@ describe('EdAvatar', () => {
         expect(shown('Anika Rao', 'X' + ideographicSpace + 'Y')).toBe('XY');
         expect(shown('Anika Rao', 'X' + deleteControl + 'Y')).toBe('XY'); // DEL is not printable ASCII: not cut by units
         expect(shown('Anika Rao', 'xy')).toBe('xy'); // given initials are shown as given
+    });
+
+    /*
+     * A character wider than the circle (a family emoji drawn as separate figures, a Devanagari conjunct with a
+     * vowel sign) is clipped by it. jsdom draws nothing, so the avatar's own stylesheet, compiled, is put on the
+     * page and what it sets is read back; the clip itself is seen in a browser, in the WideCharacters story.
+     */
+    describe('its circle', () => {
+        let sheet: HTMLStyleElement;
+        beforeAll(() => {
+            sheet = document.createElement('style');
+            sheet.textContent = compile(join(__dirname, 'EdAvatar.module.scss')).css;
+            document.head.appendChild(sheet);
+        });
+        afterAll(() => sheet.remove());
+
+        it.each(['sm', 'md'] as const)('clips its initials at size %s, never wider than the circle, on one line', size => {
+            const { container } = render(<EdAvatar name={family + ' Smith'} size={size} />);
+            const circle = container.firstElementChild as HTMLElement;
+            const text = circle.querySelector('[aria-hidden="true"]') as HTMLElement;
+            expect(getComputedStyle(circle).width).toBe(size === 'md' ? '28px' : '22px'); // the stylesheet is on the page
+            expect(getComputedStyle(circle).overflow).toBe('hidden');
+            expect(getComputedStyle(text).maxWidth).toBe('100%');
+            expect(getComputedStyle(text).minWidth).toBe('0px');
+            expect(getComputedStyle(text).whiteSpace).toBe('nowrap');
+            // Only the circle clips: the text's own box is one line tall, so a clip there would cut accents and the top of an emoji.
+            for (const overflow of [getComputedStyle(text).overflow, getComputedStyle(text).overflowX, getComputedStyle(text).overflowY])
+                expect(['', 'visible']).toContain(overflow);
+        });
     });
 
     describe('where the browser lacks Intl.Segmenter', () => {
