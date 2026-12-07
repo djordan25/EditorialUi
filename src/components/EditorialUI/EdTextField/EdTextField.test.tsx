@@ -22,6 +22,47 @@ describe('EdTextField', () => {
         expect(screen.getByLabelText(/Owner/)).toHaveAttribute('aria-required', 'true');
     });
 
+    it.each([
+        ['a single-line input', false],
+        ['a multi-line textarea', true],
+    ])('makes %s natively required when required, and only then', (_kind, multiline) => {
+        const { rerender } = render(<EdTextField label="Owner" multiline={multiline} required />);
+        // toBeRequired() also accepts aria-required alone; the native attribute is the point.
+        expect(screen.getByLabelText(/Owner/)).toHaveAttribute('required');
+        rerender(<EdTextField label="Owner" multiline={multiline} />);
+        expect(screen.getByLabelText('Owner')).not.toHaveAttribute('required');
+        expect(screen.getByLabelText('Owner')).not.toHaveAttribute('aria-required');
+    });
+
+    it('stops an empty submit in a form that validates natively, and lets a filled one through', async () => {
+        const user = userEvent.setup();
+        const onSubmit = vi.fn((e: { preventDefault: () => void }) => e.preventDefault());
+        render(
+            <form onSubmit={onSubmit}>
+                <EdTextField label="Owner" required />
+                <button type="submit">Save</button>
+            </form>,
+        );
+        await user.click(screen.getByRole('button', { name: 'Save' }));
+        expect(onSubmit).not.toHaveBeenCalled();
+        await user.type(screen.getByLabelText(/Owner/), 'Ada');
+        await user.click(screen.getByRole('button', { name: 'Save' }));
+        expect(onSubmit).toHaveBeenCalledTimes(1);
+    });
+
+    it('leaves a noValidate form to its own checks', async () => {
+        const user = userEvent.setup();
+        const onSubmit = vi.fn((e: { preventDefault: () => void }) => e.preventDefault());
+        render(
+            <form noValidate onSubmit={onSubmit}>
+                <EdTextField label="Owner" required />
+                <button type="submit">Save</button>
+            </form>,
+        );
+        await user.click(screen.getByRole('button', { name: 'Save' }));
+        expect(onSubmit).toHaveBeenCalledTimes(1);
+    });
+
     it('renders hint text and links it via aria-describedby', () => {
         render(<EdTextField label="Path" hint="Where snapshots live." />);
         const input = screen.getByLabelText('Path');

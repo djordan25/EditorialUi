@@ -22,7 +22,11 @@ export interface EdTextFieldProps
     hint?: ReactNode;
     /** Error message — sets aria-invalid and replaces the hint. */
     error?: ReactNode;
-    /** Required indicator: renders the `*` on the label and sets aria-required. */
+    /**
+     * Required: renders the `*` on the label, sets aria-required and the input's native
+     * `required`, so a form that validates natively stops an empty submit. A form that shows
+     * its own messages sets `noValidate`, as usual.
+     */
     required?: boolean;
     /** Hide the label visually but keep it announced. */
     visuallyHidden?: boolean;
@@ -183,6 +187,7 @@ export const EdTextField = forwardRef<HTMLInputElement | HTMLTextAreaElement, Ed
                                 .join(' ')}
                             disabled={disabled}
                             readOnly={readOnly}
+                            required={required}
                             aria-invalid={error ? true : undefined}
                             aria-required={required || undefined}
                             aria-describedby={describedBy}
@@ -198,6 +203,7 @@ export const EdTextField = forwardRef<HTMLInputElement | HTMLTextAreaElement, Ed
                                 .join(' ')}
                             disabled={disabled}
                             readOnly={readOnly}
+                            required={required}
                             aria-invalid={error ? true : undefined}
                             aria-required={required || undefined}
                             aria-describedby={describedBy}
