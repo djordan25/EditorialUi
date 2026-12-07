@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { useState } from 'react';
 import { EdDialog, EdConfirmation, EdDialogBody, EdDialogActions, type EdDialogSize } from './EdDialog';
+import { EdSelect } from '../EdSelect';
 
 const meta: Meta<typeof EdDialog> = {
     title: 'EditorialUI/Containers/EdDialog',
@@ -276,6 +277,26 @@ export const ComposedSlots: Story = {
             </>
         );
     },
+};
+
+/** A select inside a dialog: its list portals to <body> and opens above the dialog (--ed-z-dropdown over --ed-z-modal). */
+export const WithSelect: Story = {
+    render: () => (
+        <div style={{ minHeight: 280, minWidth: 380 }}>
+            <EdDialog open onOpenChange={() => {}} size="sm" title="Assign severity"
+                footer={<><Btn variant="ghost">Cancel</Btn><Btn>Save</Btn></>}>
+                <EdSelect
+                    label="Severity"
+                    fullWidth
+                    options={[
+                        { value: 'low', label: 'Low' },
+                        { value: 'medium', label: 'Medium' },
+                        { value: 'high', label: 'High' },
+                    ]}
+                />
+            </EdDialog>
+        </div>
+    ),
 };
 
 export const VerifyOpen: Story = {

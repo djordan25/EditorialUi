@@ -228,12 +228,15 @@
     --ed-transition-slow:   200ms;
     --ed-transition-spring: 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
 
-    /* ---- Z-index ---- */
-    --ed-z-dropdown:        1100;
-    --ed-z-popover:         1200;
+    /* ---- Z-index ----
+       Dropdowns and popovers sit above modals and drawers: a select, menu or
+       date picker opened inside a dialog or drawer portals to <body> and must
+       open in front of it. Tooltips, the command palette and toasts stay above. */
     --ed-z-overlay:         1300;
     --ed-z-drawer:          1350;
     --ed-z-modal:           1400;
+    --ed-z-dropdown:        1450;
+    --ed-z-popover:         1475;
     --ed-z-tooltip:         1500;
     --ed-z-command-palette: 1600;
     --ed-z-toast:           1700;
