@@ -30,7 +30,7 @@ const Btn = ({
                 variant === 'primary'
                     ? 'var(--ed-color-brand)'
                     : variant === 'danger'
-                    ? 'var(--ed-color-status-danger)'
+                    ? 'var(--ed-color-status-danger-solid)'
                     : variant === 'secondary'
                     ? 'var(--ed-color-surface-1)'
                     : 'transparent',

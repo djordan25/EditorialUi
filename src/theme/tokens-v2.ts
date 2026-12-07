@@ -17,7 +17,7 @@ export type EdColorToken =
     | 'color-hairline' | 'color-hairline-strong' | 'color-hairline-bold' | 'color-border-focus'
     | 'color-status-success' | 'color-status-success-bg'
     | 'color-status-warning' | 'color-status-warning-bg'
-    | 'color-status-danger'  | 'color-status-danger-bg'
+    | 'color-status-danger'  | 'color-status-danger-bg' | 'color-status-danger-solid'
     | 'color-status-info'    | 'color-status-info-bg'
     | 'color-status-neutral' | 'color-status-neutral-bg'
     | 'color-severity-low' | 'color-severity-medium' | 'color-severity-high' | 'color-severity-mra' | 'color-severity-mria'

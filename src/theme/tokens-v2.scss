@@ -54,6 +54,10 @@
     --ed-color-status-warning-bg: oklch(95% 0.030 75);
     --ed-color-status-danger:     oklch(52% 0.16 25);
     --ed-color-status-danger-bg:  oklch(95% 0.030 25);
+    /* A solid danger fill under white text (the danger button). Its own token so the
+       dark theme can keep status-danger light for text and dots on dark surfaces
+       while the fill stays dark enough for white text (4.5:1 or more). */
+    --ed-color-status-danger-solid: oklch(52% 0.16 25);
     --ed-color-status-info:       oklch(50% 0.10 245);
     --ed-color-status-info-bg:    var(--ed-color-brand-bg);
     --ed-color-status-neutral:    oklch(48% 0.012 250);
@@ -128,6 +132,7 @@
     --ed-color-status-warning-bg: oklch(50% 0.12 75 / 0.20);
     --ed-color-status-danger:     oklch(70% 0.18 25);
     --ed-color-status-danger-bg:  oklch(45% 0.16 25 / 0.20);
+    --ed-color-status-danger-solid: oklch(55% 0.17 25);
     --ed-color-status-info:       oklch(72% 0.13 245);
     --ed-color-status-info-bg:    var(--ed-color-brand-bg);
     --ed-color-status-neutral:    oklch(72% 0.010 245);

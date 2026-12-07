@@ -170,7 +170,7 @@
 }
 
 .fallbackDanger {
-    background: var(--ed-color-status-danger);
+    background: var(--ed-color-status-danger-solid);
     color: var(--ed-color-text-on-solid);
     &:hover { filter: brightness(0.92); }
 }
