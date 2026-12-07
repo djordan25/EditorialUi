@@ -26,7 +26,7 @@ type Story = StoryObj<typeof EdPasswordInput>;
 export const Default: Story = {
     args: {
         label: 'Password',
-        defaultValue: 'modelriskiq',
+        defaultValue: 'correct-horse',
         autoComplete: 'current-password',
         fullWidth: true,
     },
@@ -35,7 +35,7 @@ export const Default: Story = {
 export const Revealable: Story = {
     args: {
         label: 'Password',
-        defaultValue: 'modelriskiq',
+        defaultValue: 'correct-horse',
         revealable: true,
         autoComplete: 'current-password',
         fullWidth: true,
@@ -56,7 +56,7 @@ export const Error: Story = {
 export const Disabled: Story = {
     args: {
         label: 'Password',
-        defaultValue: 'modelriskiq',
+        defaultValue: 'correct-horse',
         disabled: true,
         fullWidth: true,
     },

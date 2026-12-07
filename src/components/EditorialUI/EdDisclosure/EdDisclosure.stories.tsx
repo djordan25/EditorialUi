@@ -19,7 +19,7 @@ export const Default: Story = {
             <table style={{ width: '100%', fontFamily: 'var(--ed-font-mono)', fontSize: 11, color: 'var(--ed-color-text-secondary)', borderCollapse: 'collapse' }}>
                 <tbody>
                     <tr><td style={{ padding: '2px 0', width: 140 }}>internal-id</td><td>fnd-9F4D-2026-2438</td></tr>
-                    <tr><td style={{ padding: '2px 0' }}>created-by</td><td>hanna.lindqvist@modelriskiq.com</td></tr>
+                    <tr><td style={{ padding: '2px 0' }}>created-by</td><td>reviewer@example.com</td></tr>
                     <tr><td style={{ padding: '2px 0' }}>workflow-version</td><td>v3.2.0</td></tr>
                     <tr><td style={{ padding: '2px 0' }}>checksum</td><td>sha256:c47b8a…</td></tr>
                 </tbody>
