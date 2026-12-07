@@ -18,10 +18,10 @@ interface User {
 }
 
 const USERS: EdInlineSelectOption<User>[] = [
-    { value: { id: 'u1', name: 'Marcus Chen', email: 'marcus.chen@prodicus.io', role: 'Reviewer' }, label: 'Marcus Chen', secondary: 'marcus.chen@prodicus.io' },
-    { value: { id: 'u2', name: 'Aisha Patel', email: 'aisha.patel@prodicus.io', role: 'Owner' }, label: 'Aisha Patel', secondary: 'aisha.patel@prodicus.io' },
-    { value: { id: 'u3', name: 'Liam Novak', email: 'liam.novak@prodicus.io', role: 'Approver' }, label: 'Liam Novak', secondary: 'liam.novak@prodicus.io' },
-    { value: { id: 'u4', name: 'Sara Kim', email: 'sara.kim@prodicus.io', role: 'Reviewer' }, label: 'Sara Kim', secondary: 'sara.kim@prodicus.io' },
+    { value: { id: 'u1', name: 'Marcus Chen', email: 'marcus.chen@example.com', role: 'Reviewer' }, label: 'Marcus Chen', secondary: 'marcus.chen@example.com' },
+    { value: { id: 'u2', name: 'Aisha Patel', email: 'aisha.patel@example.com', role: 'Owner' }, label: 'Aisha Patel', secondary: 'aisha.patel@example.com' },
+    { value: { id: 'u3', name: 'Liam Novak', email: 'liam.novak@example.com', role: 'Approver' }, label: 'Liam Novak', secondary: 'liam.novak@example.com' },
+    { value: { id: 'u4', name: 'Sara Kim', email: 'sara.kim@example.com', role: 'Reviewer' }, label: 'Sara Kim', secondary: 'sara.kim@example.com' },
 ];
 
 export const Basic: Story = {

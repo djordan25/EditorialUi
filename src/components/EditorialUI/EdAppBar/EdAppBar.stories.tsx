@@ -22,7 +22,7 @@ const mark = (
 export const Default: Story = {
     render: () => (
         <EdAppBar
-            brand={<>{mark} Cerynto</>}
+            brand={<>{mark} Acme</>}
             version="v0.51"
             nav={
                 <EdAppBarNav aria-label="Main">

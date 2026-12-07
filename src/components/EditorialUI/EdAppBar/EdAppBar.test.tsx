@@ -9,7 +9,7 @@ describe('EdAppBar', () => {
     it('renders the brand, version, navigation and the right-hand slot', () => {
         render(
             <EdAppBar
-                brand="Cerynto"
+                brand="Acme"
                 version="v0.51"
                 nav={
                     <EdAppBarNav aria-label="Main">
@@ -20,7 +20,7 @@ describe('EdAppBar', () => {
                 end={<span>all systems nominal</span>}
             />,
         );
-        expect(screen.getByRole('banner')).toHaveTextContent('Cerynto');
+        expect(screen.getByRole('banner')).toHaveTextContent('Acme');
         expect(screen.getByText('v0.51')).toBeInTheDocument();
         const nav = screen.getByRole('navigation', { name: 'Main' });
         expect(nav).toBeInTheDocument();

@@ -24,7 +24,7 @@ export interface EdAppBarProps extends HTMLAttributes<HTMLElement> {
  * navigation, and a right-hand slot for status and account controls.
  *
  *   <EdAppBar
- *     brand={<><Logo /> Cerynto</>}
+ *     brand={<><Logo /> Acme</>}
  *     version="v0.51"
  *     nav={<EdAppBarNav aria-label="Main">
  *       <EdAppBarNavItem asChild active><Link to="/models">Models</Link></EdAppBarNavItem>
