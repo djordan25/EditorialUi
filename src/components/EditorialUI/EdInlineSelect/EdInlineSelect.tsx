@@ -21,6 +21,7 @@ import {
     useScrollHighlightedIntoView,
 } from '../_internal/listbox';
 import sharedStyles from '../_internal/menu.module.scss';
+import type { EdFieldLabelStyle } from '../_internal/fieldLabel';
 import styles from './EdInlineSelect.module.scss';
 
 // Ensures the global :global() classes in the shared stylesheet are bundled with this component.
@@ -77,6 +78,8 @@ export interface EdInlineSelectProps<TValue = string> {
     size?: 'sm' | 'md';
     id?: string;
     wrapperClassName?: string;
+    /** Label style: `eyebrow` (default, the mono uppercase label) or `plain` (sentence case, 12px sans). */
+    labelStyle?: EdFieldLabelStyle;
 }
 
 /**
@@ -117,6 +120,7 @@ function EdInlineSelectInner<TValue>(props: EdInlineSelectProps<TValue>, ref: Re
         size = 'md',
         id,
         wrapperClassName,
+        labelStyle = 'eyebrow',
     } = props;
 
     const getVal = useCallback(
@@ -246,7 +250,7 @@ function EdInlineSelectInner<TValue>(props: EdInlineSelectProps<TValue>, ref: Re
         >
             <label
                 htmlFor={inputId}
-                className={[styles.label, required && styles.labelRequired].filter(Boolean).join(' ')}
+                className={[styles.label, labelStyle === 'plain' && styles.labelPlain, required && styles.labelRequired].filter(Boolean).join(' ')}
             >
                 {label}
             </label>

@@ -56,6 +56,17 @@ export const Required: Story = {
     },
 };
 
+/** labelStyle="plain": a sentence-case label for forms whose design asks for ordinary labels. */
+export const PlainLabel: Story = {
+    args: {
+        label: 'Display name',
+        labelStyle: 'plain',
+        required: true,
+        hint: 'Shown to everyone in the workspace.',
+        fullWidth: true,
+    },
+};
+
 export const Error: Story = {
     args: {
         label: 'Model name',

@@ -34,6 +34,29 @@
     }
 }
 
+/* variant="plain": no hairlines; an inline sentence-case trigger in the brand colour,
+   which keeps that colour on hover (the brand is its link affordance). */
+.plain {
+    border-top: 0;
+    border-bottom: 0;
+
+    .trigger {
+        display: inline-flex;
+        width: auto;
+        gap: 4px;
+        padding: 0;
+        font-family: var(--ed-font-sans);
+        font-size: var(--ed-font-size-xs);
+        font-weight: var(--ed-font-weight-medium);
+        line-height: 1.4;
+        letter-spacing: normal;
+        text-transform: none;
+        color: var(--ed-color-brand);
+
+        &:hover { color: var(--ed-color-brand); }
+    }
+}
+
 .chev {
     flex-shrink: 0;
     color: var(--ed-color-text-muted);

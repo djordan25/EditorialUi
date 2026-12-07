@@ -10,6 +10,7 @@ import {
     type RefObject,
     type TextareaHTMLAttributes,
 } from 'react';
+import type { EdFieldLabelStyle } from '../_internal/fieldLabel';
 import styles from './EdTextField.module.scss';
 
 export type EdTextFieldSize = 'sm' | 'md' | 'lg';
@@ -41,6 +42,8 @@ export interface EdTextFieldProps
     fullWidth?: boolean;
     /** className on the outer field wrapper (the `<div>` containing label + control + hint). */
     wrapperClassName?: string;
+    /** Label style: `eyebrow` (default, the mono uppercase label) or `plain` (sentence case, 12px sans). */
+    labelStyle?: EdFieldLabelStyle;
 
     /** Render a multi-line `<textarea>` instead of a single-line input. */
     multiline?: boolean;
@@ -80,6 +83,7 @@ export const EdTextField = forwardRef<HTMLInputElement | HTMLTextAreaElement, Ed
             size = 'md',
             fullWidth = false,
             wrapperClassName,
+            labelStyle = 'eyebrow',
             multiline = false,
             minRows = 3,
             maxRows,
@@ -161,6 +165,7 @@ export const EdTextField = forwardRef<HTMLInputElement | HTMLTextAreaElement, Ed
                     className={[
                         styles.label,
                         required && styles.labelRequired,
+                        labelStyle === 'plain' && styles.labelPlain,
                         visuallyHidden && styles.visuallyHidden,
                     ]
                         .filter(Boolean)

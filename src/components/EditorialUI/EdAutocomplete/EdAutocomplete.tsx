@@ -20,6 +20,7 @@ import {
     useScrollHighlightedIntoView,
 } from '../_internal/listbox';
 import sharedStyles from '../_internal/menu.module.scss';
+import type { EdFieldLabelStyle } from '../_internal/fieldLabel';
 import styles from './EdAutocomplete.module.scss';
 
 /* eslint-disable @typescript-eslint/no-unused-vars */
@@ -81,6 +82,8 @@ export interface EdAutocompleteProps
     size?: 'sm' | 'md';
     /** className on the outer wrapper. */
     wrapperClassName?: string;
+    /** Label style: `eyebrow` (default, the mono uppercase label) or `plain` (sentence case, 12px sans). */
+    labelStyle?: EdFieldLabelStyle;
 }
 
 type Row =
@@ -126,6 +129,7 @@ export const EdAutocomplete = forwardRef<HTMLInputElement, EdAutocompleteProps>(
             fullWidth = false,
             size = 'md',
             wrapperClassName,
+            labelStyle = 'eyebrow',
             id,
             className,
             onFocus,
@@ -350,7 +354,7 @@ export const EdAutocomplete = forwardRef<HTMLInputElement, EdAutocompleteProps>(
             >
                 <label
                     htmlFor={inputId}
-                    className={[styles.label, required && styles.labelRequired]
+                    className={[styles.label, labelStyle === 'plain' && styles.labelPlain, required && styles.labelRequired]
                         .filter(Boolean)
                         .join(' ')}
                 >

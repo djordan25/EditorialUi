@@ -9,6 +9,7 @@ import {
 } from 'react';
 import * as Popover from '@radix-ui/react-popover';
 import { Check, X } from 'lucide-react';
+import type { EdFieldLabelStyle } from '../_internal/fieldLabel';
 import styles from './EdTagSelect.module.scss';
 
 export interface EdTagOption {
@@ -40,6 +41,8 @@ export interface EdTagSelectProps {
     allowCreate?: boolean;
     /** className on the wrapper. */
     wrapperClassName?: string;
+    /** Label style: `eyebrow` (default, the mono uppercase label) or `plain` (sentence case, 12px sans). */
+    labelStyle?: EdFieldLabelStyle;
 }
 
 /**
@@ -70,6 +73,7 @@ export const EdTagSelect = forwardRef<HTMLInputElement, EdTagSelectProps>(functi
         fullWidth = false,
         allowCreate = false,
         wrapperClassName,
+        labelStyle = 'eyebrow',
     },
     ref,
 ) {
@@ -157,7 +161,7 @@ export const EdTagSelect = forwardRef<HTMLInputElement, EdTagSelectProps>(functi
             className={[styles.root, fullWidth && styles.fullWidth, wrapperClassName].filter(Boolean).join(' ')}
         >
             {label && (
-                <label htmlFor={inputId} className={[styles.label, required && styles.labelRequired].filter(Boolean).join(' ')}>
+                <label htmlFor={inputId} className={[styles.label, labelStyle === 'plain' && styles.labelPlain, required && styles.labelRequired].filter(Boolean).join(' ')}>
                     {label}
                 </label>
             )}

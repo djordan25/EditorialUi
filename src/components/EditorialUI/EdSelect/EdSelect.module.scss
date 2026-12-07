@@ -1,4 +1,5 @@
 @use '../../../theme/tokens-v2';
+@use '../_internal/field-label';
 
 .root {
     display: inline-flex;
@@ -21,6 +22,11 @@
     color: var(--ed-color-text-secondary);
     line-height: 1;
     user-select: none;
+}
+
+/* Plain label (labelStyle="plain"): after .label so it wins at equal specificity. */
+.labelPlain {
+    @include field-label.plain;
 }
 
 .labelRequired::after {

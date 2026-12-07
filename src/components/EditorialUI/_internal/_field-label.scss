@@ -1,0 +1,14 @@
+// The plain field label (labelStyle="plain"): sentence case, 12px sans, medium weight,
+// primary text. The default label is each field's own `.label` (a mono uppercase
+// eyebrow); a field's `.labelPlain` follows it and includes this mixin, so it wins at
+// equal specificity. Only the text changes: the required marker, the label's wiring and
+// the control are the field's own.
+@mixin plain {
+    font-family: var(--ed-font-sans);
+    font-size: var(--ed-font-size-xs);
+    font-weight: var(--ed-font-weight-medium);
+    line-height: 1.2;
+    letter-spacing: normal;
+    text-transform: none;
+    color: var(--ed-color-text-primary);
+}

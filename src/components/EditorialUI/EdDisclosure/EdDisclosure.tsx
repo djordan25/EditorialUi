@@ -8,9 +8,17 @@ import {
 import { ChevronRight } from 'lucide-react';
 import styles from './EdDisclosure.module.scss';
 
+/**
+ * `default`: a full-width mono eyebrow trigger between hairlines. `plain`: no hairlines, and an
+ * inline sentence-case trigger in the brand colour (12px sans), for help text inside a form.
+ */
+export type EdDisclosureVariant = 'default' | 'plain';
+
 export interface EdDisclosureProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title' | 'onToggle'> {
-    /** Trigger label — mono eyebrow style. */
+    /** Trigger label — mono eyebrow style, or sentence case with `variant="plain"`. */
     label: ReactNode;
+    /** Look of the trigger and its rules. Default `default`. */
+    variant?: EdDisclosureVariant;
     /** The hidden content. */
     children: ReactNode;
     /** Controlled open state. */
@@ -31,7 +39,7 @@ export interface EdDisclosureProps extends Omit<HTMLAttributes<HTMLDivElement>, 
  *   </EdDisclosure>
  */
 export const EdDisclosure = forwardRef<HTMLDivElement, EdDisclosureProps>(function EdDisclosure(
-    { label, children, open, defaultOpen = false, onOpenChange, className, ...rest },
+    { label, children, open, defaultOpen = false, onOpenChange, variant = 'default', className, ...rest },
     ref,
 ) {
     const autoId = useId();
@@ -46,7 +54,7 @@ export const EdDisclosure = forwardRef<HTMLDivElement, EdDisclosureProps>(functi
     };
 
     return (
-        <div ref={ref} className={[styles.root, className].filter(Boolean).join(' ')} {...rest}>
+        <div ref={ref} className={[styles.root, variant === 'plain' && styles.plain, className].filter(Boolean).join(' ')} {...rest}>
             <button
                 type="button"
                 className={styles.trigger}

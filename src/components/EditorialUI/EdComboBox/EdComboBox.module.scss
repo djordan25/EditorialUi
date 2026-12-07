@@ -1,4 +1,5 @@
 @use '../../../theme/tokens-v2';
+@use '../_internal/field-label';
 @use '../_internal/menu.module.scss';
 
 /* Spec-contract overrides for the shared trigger chrome.
@@ -35,6 +36,11 @@
     color: var(--ed-color-text-secondary);
     line-height: 1;
     user-select: none;
+}
+
+/* Plain label (labelStyle="plain"): after .label so it wins at equal specificity. */
+.labelPlain {
+    @include field-label.plain;
 }
 
 .labelRequired::after {

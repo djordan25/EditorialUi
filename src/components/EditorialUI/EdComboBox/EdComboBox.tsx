@@ -18,6 +18,7 @@ import {
     useScrollHighlightedIntoView,
 } from '../_internal/listbox';
 import sharedStyles from '../_internal/menu.module.scss';
+import type { EdFieldLabelStyle } from '../_internal/fieldLabel';
 import styles from './EdComboBox.module.scss';
 
 /* eslint-disable @typescript-eslint/no-unused-vars */
@@ -63,6 +64,8 @@ export interface EdComboBoxBaseProps {
     debounceMs?: number;
     /** className on the outer wrapper. */
     wrapperClassName?: string;
+    /** Label style: `eyebrow` (default, the mono uppercase label) or `plain` (sentence case, 12px sans). */
+    labelStyle?: EdFieldLabelStyle;
     /** className on the trigger. */
     triggerClassName?: string;
     /** Width hint for the menu — defaults to the trigger width. */
@@ -132,6 +135,7 @@ export const EdComboBox = forwardRef<HTMLButtonElement, EdComboBoxProps>(
             fullWidth = false,
             debounceMs = 200,
             wrapperClassName,
+            labelStyle = 'eyebrow',
             triggerClassName,
             menuWidth,
         } = props;
@@ -400,7 +404,7 @@ export const EdComboBox = forwardRef<HTMLButtonElement, EdComboBoxProps>(
             >
                 <label
                     htmlFor={triggerId}
-                    className={[styles.label, required && styles.labelRequired]
+                    className={[styles.label, labelStyle === 'plain' && styles.labelPlain, required && styles.labelRequired]
                         .filter(Boolean)
                         .join(' ')}
                 >

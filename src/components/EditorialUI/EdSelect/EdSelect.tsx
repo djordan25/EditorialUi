@@ -7,6 +7,7 @@ import {
 } from 'react';
 import * as RadixSelect from '@radix-ui/react-select';
 import { Check, ChevronDown } from 'lucide-react';
+import type { EdFieldLabelStyle } from '../_internal/fieldLabel';
 import styles from './EdSelect.module.scss';
 
 export type EdSelectSize = 'sm' | 'md' | 'lg';
@@ -64,6 +65,8 @@ export interface EdSelectProps
     onValueChange?: (value: string) => void;
     /** className on the outer wrapper. */
     wrapperClassName?: string;
+    /** Label style: `eyebrow` (default, the mono uppercase label) or `plain` (sentence case, 12px sans). */
+    labelStyle?: EdFieldLabelStyle;
     /** className on the trigger button. */
     triggerClassName?: string;
 }
@@ -107,6 +110,7 @@ export const EdSelect = forwardRef<
         size = 'md',
         fullWidth = false,
         wrapperClassName,
+        labelStyle = 'eyebrow',
         triggerClassName,
         disabled,
         name,
@@ -154,6 +158,7 @@ export const EdSelect = forwardRef<
                 className={[
                     styles.label,
                     required && styles.labelRequired,
+                    labelStyle === 'plain' && styles.labelPlain,
                     visuallyHidden && styles.visuallyHidden,
                 ]
                     .filter(Boolean)

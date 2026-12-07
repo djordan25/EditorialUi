@@ -32,6 +32,16 @@ export const Collapsed: Story = {
     args: { label: 'Raw JSON', defaultOpen: false, children: <code>{'{ "id": "F-2438" }'}</code> },
 };
 
+/** variant="plain": no rules, an inline sentence-case trigger, for help text inside a form. */
+export const Plain: Story = {
+    args: {
+        label: 'Which kind should I choose?',
+        variant: 'plain',
+        defaultOpen: true,
+        children: <p style={{ margin: 0 }}>A number is measured; a category is one of a fixed list.</p>,
+    },
+};
+
 export const Stacked: Story = {
     render: () => (
         <div>
