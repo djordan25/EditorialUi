@@ -5,8 +5,9 @@ import { brightness, contrast, declaredVar, linearRgb, ruleBody, themes } from '
 
 /*
  * White text on a solid danger fill: EdButton variant="danger" and EdDialog's own danger
- * action. Measured from the source in both themes, at rest, on hover and pressed (each a
- * `filter: brightness(k)` on the fill), against WCAG AA's 4.5:1 for text.
+ * action. Measured from the source in both themes, at rest, on hover and pressed, against
+ * WCAG AA's 4.5:1 for text. Hover and pressed are a `filter: brightness(k)` on the whole
+ * button, so the text darkens with the fill and the contrast falls a little in each state.
  */
 const components = join(__dirname, '..', 'components', 'EditorialUI');
 const surfaces = [
@@ -36,9 +37,10 @@ describe('solid danger fills keep white text at 4.5:1', () => {
 
         it.each(themes)('in the %s theme, at rest and in every state', (_theme, tokens) => {
             const bg = linearRgb(tokens.get(fill)!);
-            const fg = tokens.get(text)!;
+            const fg = linearRgb(tokens.get(text)!);
             for (const k of factors) {
-                expect(contrast(fg, brightness(bg, k)), `${fill} at brightness(${k})`).toBeGreaterThanOrEqual(4.5);
+                // The filter applies to the text as well as the fill.
+                expect(contrast(brightness(fg, k), brightness(bg, k)), `${fill} at brightness(${k})`).toBeGreaterThanOrEqual(4.5);
             }
         });
     });
